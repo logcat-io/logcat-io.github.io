@@ -14,7 +14,7 @@ tags:
 category: Project/UI Policy Lens
 cover: /images/posts/ui-policy-lens/demo.png
 coverAlt: "Basic·만료 화면은 잠겨 있지만 서버 응답의 paid.body에는 유료 본문이 있다"
-draft: false
+draft: true
 ---
 Basic·만료 계정으로 연 화면에 자물쇠가 보인다. 유료 본문은 읽을 수 없다. 그런데 옆의 서버 응답에는 본문이 들어 있다. 화면에서 가렸어도 브라우저는 이미 내용을 받은 상태다. UI Policy Lens는 이 장면에서 화면·서버 응답·권한 표를 나란히 대조하는 학습·포트폴리오 프로젝트다.
 
