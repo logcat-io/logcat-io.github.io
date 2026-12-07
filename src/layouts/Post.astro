@@ -17,7 +17,11 @@ const { post, headings = [] } = Astro.props;
 const date = formatKstDate(post.data.pubDate);
 const readingTime = estimateReadingTime(post.body);
 const { category } = post.data;
-const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+// 목차의 ## 항목에 번호를 붙인다. 본문 제목을 이미 "1. ..."처럼 쓴 글은 번호가 겹치지 않게 건너뛴다.
+const autoNumber = !tocHeadings.some((h) => h.depth === 2 && /^\d/.test(h.text));
+let tocCount = 0;
+const toc = tocHeadings.map((h) => ({ ...h, num: autoNumber && h.depth === 2 ? ++tocCount : null }));
 // 페이지가 실제 존재하는(count>=MIN) 태그만 노출 — 없는 태그 페이지로 링크가 깨지지 않게.
 const significant = await getSignificantTagSet();
 const visibleTags = significantTagsOf(post, significant);
@@ -84,7 +88,10 @@ const relatedPosts =
           <ol>
             {toc.map((h) => (
               <li class:list={[`toc-d${h.depth}`]}>
-                <a href={`#${h.slug}`}>{h.text}</a>
+                <a href={`#${h.slug}`}>
+                  {h.num !== null && `${h.num}. `}
+                  {h.text}
+                </a>
               </li>
             ))}
           </ol>
